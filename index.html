@@ -268,6 +268,7 @@ footer{border-top:1px solid var(--linea);padding-block:24px;color:var(--suave);f
 [dir=rtl] .sn-btn{letter-spacing:0}
 .sn-btn:hover{color:var(--texto);border-color:var(--linea);background:rgba(252,252,254,.04)}
 .sn-btn[aria-current=page]{color:var(--arena);border-color:var(--arena)}
+.sn-btn .sh{display:none}
 .sn-btn:focus-visible{outline:2px solid var(--arena);outline-offset:3px}
 .nav .btn.sm{padding:13px 20px;font-size:14px}
 .nav-r{gap:20px}
@@ -386,8 +387,8 @@ footer{border-top:1px solid var(--linea);padding-block:24px;color:var(--suave);f
   .panels .about{grid-template-columns:1fr}
   .sn{justify-content:flex-start;overflow-x:auto;padding-inline:4px;scrollbar-width:none}
   .sn::-webkit-scrollbar{display:none}
-  .subnav{flex-wrap:wrap;overflow:visible;justify-content:center;gap:4px 2px}
-  .sn-btn{flex:none;padding:10px 12px;font-size:13px}
+  .subnav{flex-wrap:nowrap;overflow:visible;justify-content:space-between;gap:0}
+  .sn-btn{flex:none;padding:10px 6px;font-size:12px;letter-spacing:.02em}
   .view:not(#v-home){min-height:0;display:block;padding-block:32px}
   .view .cols{grid-template-columns:1fr 1fr}
   .view .steps{grid-template-columns:1fr 1fr}
@@ -400,12 +401,32 @@ footer{border-top:1px solid var(--linea);padding-block:24px;color:var(--suave);f
   .steps{grid-template-columns:1fr 1fr}
   .nav .btn{display:none}
 }
+@media (max-width:700px){
+  .sn-btn .lg{display:none}
+  .sn-btn .sh{display:inline}
+}
 @media (max-width:560px){
   .two,.cols,.view .cols,.view .steps{grid-template-columns:1fr}
   .card{padding:24px 20px}
   .steps{grid-template-columns:1fr}
   .logo small{display:none}
+  .nav{gap:10px}
+  .logo{gap:10px}
+  .logo img{width:42px;height:42px}
+  .logo b{font-size:14px;line-height:18px;letter-spacing:.2em;margin-inline-end:-.2em}
+  .lang button{padding:7px 6px;font-size:11px}
+  .nav-r{gap:0}
   .band-in{font-size:18px;gap:8px 28px}
+}
+@media (max-width:340px){
+  .sn-btn{padding:10px 4px;font-size:11px}
+}
+@media (max-width:380px){
+  .logo img{width:36px;height:36px}
+  .logo{gap:8px}
+  .logo b{font-size:12.5px;letter-spacing:.14em;margin-inline-end:-.14em}
+  .lang button{padding:7px 4px;font-size:10.5px}
+  .wrap{width:min(1160px,100% - 32px)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hero *{animation:none!important}.avatar video{display:none}.js .reveal{opacity:1;transform:none}.step::after{width:100%}}
 </style>
@@ -450,8 +471,8 @@ footer{border-top:1px solid var(--linea);padding-block:24px;color:var(--suave);f
       <a class="sn-btn" href="#inicio" data-view="v-home" data-i18n="nav_home">Inicio</a>
       <a class="sn-btn" href="#idiomas" data-view="v-lang" data-i18n="tab_lang">Idiomas</a>
       <a class="sn-btn" href="#modalidades" data-view="v-mode" data-i18n="tab_mode">Modalidades</a>
-      <a class="sn-btn" href="#como-funciona" data-view="v-how" data-i18n="tab_how">Cómo funciona</a>
-      <a class="sn-btn" href="#sobre" data-view="v-about" data-i18n="tab_about">Sobre SARACADEMIA</a>
+      <a class="sn-btn" href="#como-funciona" data-view="v-how"><span class="lg" data-i18n="tab_how">Cómo funciona</span><span class="sh" data-i18n="tab_how_s">Pasos</span></a>
+      <a class="sn-btn" href="#sobre" data-view="v-about"><span class="lg" data-i18n="tab_about">Sobre SARACADEMIA</span><span class="sh" data-i18n="tab_about_s">Nosotros</span></a>
     </nav>
     <div class="nav-r">
       <div class="lang" role="group" aria-label="Idioma / Language">
@@ -669,7 +690,7 @@ const CONFIG = {
 
 /* ============ TRADUCCIONES ============ */
 const T = {
-es:{nav_home:"Inicio",tab_lang:"Idiomas",tab_mode:"Modalidades",tab_how:"Cómo funciona",tab_about:"Sobre SARACADEMIA",sending:"Enviando…",nav_cta:"Reserva tu clase",eyebrow:"Language Academy · Online",h1:"Tu próximo idioma empieza aquí.",lead:"Clases privadas y en grupo de francés, inglés, árabe y español, estés donde estés. Empieza con una clase de prueba y descubre cómo trabajamos.",c1:"Clases online, desde donde quieras",c2:"Privadas o en grupo, según te convenga",c3:"Un plan adaptado a tu nivel y a tu objetivo",cta1:"Reserva tu clase de prueba",cta2:"Ver idiomas",
+es:{nav_home:"Inicio",tab_lang:"Idiomas",tab_mode:"Modalidades",tab_how:"Cómo funciona",tab_about:"Sobre SARACADEMIA",tab_how_s:"Pasos",tab_about_s:"Nosotros",sending:"Enviando…",nav_cta:"Reserva tu clase",eyebrow:"Language Academy · Online",h1:"Tu próximo idioma empieza aquí.",lead:"Clases privadas y en grupo de francés, inglés, árabe y español, estés donde estés. Empieza con una clase de prueba y descubre cómo trabajamos.",c1:"Clases online, desde donde quieras",c2:"Privadas o en grupo, según te convenga",c3:"Un plan adaptado a tu nivel y a tu objetivo",cta1:"Reserva tu clase de prueba",cta2:"Ver idiomas",
 f_title:"Reserva tu clase de prueba",f_sub:"Déjanos tus datos y te contactamos para acordar el día y la hora.",f_name:"Nombre",f_name_ph:"Tu nombre y apellido",f_email:"Correo electrónico",f_phone:"Teléfono (opcional)",f_lang:"Idioma de interés",o_pick:"Elige una opción",o_fr:"Francés",o_en:"Inglés",o_ar:"Árabe",o_es:"Español",o_dk:"Aún no lo sé",f_mode:"Modalidad",m_dk:"Aún no lo sé",m_p:"Clase privada",m_g:"Clase en grupo",f_consent:"Acepto que SARACADEMIA use mis datos para contactarme sobre mi clase de prueba.",f_send:"Quiero mi clase de prueba",f_fine:"Sin compromiso. Respondemos lo antes posible.",ok_t:"¡Recibido!",ok_p:"Gracias. Nos pondremos en contacto contigo muy pronto para acordar tu clase de prueba.",
 e_req:"Completa los campos obligatorios.",e_mail:"Revisa tu correo electrónico.",e_cons:"Debes aceptar el uso de tus datos para continuar.",e_net:"No se pudo enviar. Inténtalo de nuevo en unos minutos.",e_cfg:"El formulario aún no está conectado. Configura FORM_ENDPOINT o WHATSAPP.",
 cu_eye:"Idiomas",cu_h:"Aprende en el idioma que necesitas",cu_p:"Para trabajar, estudiar, mudarte o viajar. Cuatro idiomas abiertos a todo el mundo: francés, inglés, árabe y español.",k1_h:"Francés",k1_p:"Para quien quiere comunicarse con confianza en francés, con clases cercanas y un plan claro.",k1_t:"Para todos",k2_h:"Inglés",k2_p:"Para quien necesita el inglés en su día a día, en el trabajo o en sus estudios.",k2_t:"Para todos",kA_h:"Árabe",kA_p:"Para quien quiere aprender árabe, con clases cercanas y un plan claro.",kA_t:"Para todos",k3_h:"Español",k3_p:"Cursos de español para quien quiera aprenderlo, hable el idioma que hable. Aprende con una profesora nativa.",k3_t:"Para todos",
@@ -678,7 +699,7 @@ st_eye:"Cómo funciona",st_h:"Cuatro pasos para empezar",s1_h:"Contacto",s1_p:"R
 ab_q:"Una academia con cara y nombre propio.",ab_eye:"Sobre SARACADEMIA",ab_h:"Comunicarte con confianza",ab_p:"Nuestra misión es ayudarte a comunicarte con confianza en un nuevo idioma, con clases online cercanas y claras. Aquí no hay promesas imposibles: hay constancia, acompañamiento y un método pensado para ti.",
 fq_eye:"Preguntas frecuentes",fq_h:"Antes de empezar",q1:"¿Cómo son las clases?",a1:"Son online, en directo y con una profesora. Puedes elegir clases privadas o en grupo.",q2:"¿Qué nivel necesito para empezar?",a2:"Ninguno en particular. Empezamos por conocer tu nivel y tu objetivo para proponerte el mejor plan.",q3:"¿Qué idiomas puedo aprender?",a3:"Francés, inglés, árabe y español, sea cual sea el idioma que hables.",q4:"¿Qué pasa después de dejar mis datos?",a4:"Te contactamos para acordar el día y la hora de tu clase de prueba y resolver tus dudas.",fin_h:"Tu próximo idioma empieza aquí.",fin_p:"Reserva tu clase de prueba y da el primer paso."},
 
-fr:{nav_home:"Accueil",tab_lang:"Langues",tab_mode:"Formats",tab_how:"Comment ça marche",tab_about:"À propos de SARACADEMIA",sending:"Envoi en cours…",nav_cta:"Réserver un cours",eyebrow:"Language Academy · En ligne",h1:"Votre prochaine langue commence ici.",lead:"Cours particuliers et en groupe de français, d'anglais, d'arabe et d'espagnol, où que vous soyez. Commencez par un cours d'essai et découvrez notre façon de travailler.",c1:"Cours en ligne, d'où vous voulez",c2:"Particuliers ou en groupe, selon vos besoins",c3:"Un plan adapté à votre niveau et à votre objectif",cta1:"Réserver mon cours d'essai",cta2:"Voir les langues",
+fr:{nav_home:"Accueil",tab_lang:"Langues",tab_mode:"Formats",tab_how:"Comment ça marche",tab_about:"À propos de SARACADEMIA",tab_how_s:"Étapes",tab_about_s:"À propos",sending:"Envoi en cours…",nav_cta:"Réserver un cours",eyebrow:"Language Academy · En ligne",h1:"Votre prochaine langue commence ici.",lead:"Cours particuliers et en groupe de français, d'anglais, d'arabe et d'espagnol, où que vous soyez. Commencez par un cours d'essai et découvrez notre façon de travailler.",c1:"Cours en ligne, d'où vous voulez",c2:"Particuliers ou en groupe, selon vos besoins",c3:"Un plan adapté à votre niveau et à votre objectif",cta1:"Réserver mon cours d'essai",cta2:"Voir les langues",
 f_title:"Réservez votre cours d'essai",f_sub:"Laissez-nous vos coordonnées et nous vous contacterons pour fixer le jour et l'heure.",f_name:"Nom",f_name_ph:"Votre prénom et nom",f_email:"E-mail",f_phone:"Téléphone (facultatif)",f_lang:"Langue souhaitée",o_pick:"Choisissez une option",o_fr:"Français",o_en:"Anglais",o_ar:"Arabe",o_es:"Espagnol",o_dk:"Je ne sais pas encore",f_mode:"Format",m_dk:"Je souhaite être conseillé(e)",m_p:"Cours particulier",m_g:"Cours en groupe",f_consent:"J'accepte que SARACADEMIA utilise mes données pour me contacter au sujet de mon cours d'essai.",f_send:"Je veux mon cours d'essai",f_fine:"Sans engagement. Nous répondons dès que possible.",ok_t:"Bien reçu !",ok_p:"Merci. Nous vous contacterons très bientôt pour fixer votre cours d'essai.",
 e_req:"Remplissez les champs obligatoires.",e_mail:"Vérifiez votre adresse e-mail.",e_cons:"Vous devez accepter l'utilisation de vos données pour continuer.",e_net:"Envoi impossible. Réessayez dans quelques minutes.",e_cfg:"Le formulaire n'est pas encore connecté. Configurez FORM_ENDPOINT ou WHATSAPP.",
 cu_eye:"Langues",cu_h:"Apprenez dans la langue dont vous avez besoin",cu_p:"Pour travailler, étudier, déménager ou voyager. Quatre langues ouvertes à tous : français, anglais, arabe et espagnol.",k1_h:"Français",k1_p:"Pour celles et ceux qui veulent communiquer avec confiance en français, avec des cours chaleureux et un plan clair.",k1_t:"Pour tous",k2_h:"Anglais",k2_p:"Pour celles et ceux qui ont besoin de l'anglais au quotidien, au travail ou dans leurs études.",k2_t:"Pour tous",kA_h:"Arabe",kA_p:"Pour celles et ceux qui veulent apprendre l'arabe, avec des cours chaleureux et un plan clair.",kA_t:"Pour tous",k3_h:"Espagnol",k3_p:"Cours d'espagnol pour tous, quelle que soit votre langue. Apprenez avec une enseignante native.",k3_t:"Pour tous",
@@ -687,7 +708,7 @@ st_eye:"Comment ça marche",st_h:"Quatre étapes pour commencer",s1_h:"Contact",
 ab_q:"Une académie avec un visage et un nom.",ab_eye:"À propos de SARACADEMIA",ab_h:"Communiquer avec confiance",ab_p:"Notre mission : vous aider à communiquer avec confiance dans une nouvelle langue, avec des cours en ligne chaleureux et clairs. Pas de promesses impossibles : de la régularité, de l'accompagnement et une méthode pensée pour vous.",
 fq_eye:"Questions fréquentes",fq_h:"Avant de commencer",q1:"Comment se passent les cours ?",a1:"Ils sont en ligne, en direct, avec une enseignante. Vous choisissez des cours particuliers ou en groupe.",q2:"Quel niveau faut-il pour commencer ?",a2:"Aucun en particulier. Nous commençons par évaluer votre niveau et votre objectif pour vous proposer le meilleur plan.",q3:"Quelles langues puis-je apprendre ?",a3:"Le français, l'anglais, l'arabe et l'espagnol, quelle que soit la langue que vous parlez.",q4:"Que se passe-t-il après l'envoi de mes données ?",a4:"Nous vous contactons pour fixer le jour et l'heure de votre cours d'essai et répondre à vos questions.",fin_h:"Votre prochaine langue commence ici.",fin_p:"Réservez votre cours d'essai et faites le premier pas."},
 
-en:{nav_home:"Home",tab_lang:"Languages",tab_mode:"Formats",tab_how:"How it works",tab_about:"About SARACADEMIA",sending:"Sending…",nav_cta:"Book a class",eyebrow:"Language Academy · Online",h1:"Your next language starts here.",lead:"Private and group classes in French, English, Arabic and Spanish, wherever you are. Start with a trial class and see how we work.",c1:"Online classes, from anywhere",c2:"Private or group, whatever suits you",c3:"A plan tailored to your level and your goal",cta1:"Book your trial class",cta2:"See languages",
+en:{nav_home:"Home",tab_lang:"Languages",tab_mode:"Formats",tab_how:"How it works",tab_about:"About SARACADEMIA",tab_how_s:"Steps",tab_about_s:"About",sending:"Sending…",nav_cta:"Book a class",eyebrow:"Language Academy · Online",h1:"Your next language starts here.",lead:"Private and group classes in French, English, Arabic and Spanish, wherever you are. Start with a trial class and see how we work.",c1:"Online classes, from anywhere",c2:"Private or group, whatever suits you",c3:"A plan tailored to your level and your goal",cta1:"Book your trial class",cta2:"See languages",
 f_title:"Book your trial class",f_sub:"Leave your details and we'll get in touch to agree on a day and time.",f_name:"Name",f_name_ph:"Your full name",f_email:"Email",f_phone:"Phone (optional)",f_lang:"Language of interest",o_pick:"Choose an option",o_fr:"French",o_en:"English",o_ar:"Arabic",o_es:"Spanish",o_dk:"I'm not sure yet",f_mode:"Format",m_dk:"I'd like some guidance",m_p:"Private class",m_g:"Group class",f_consent:"I agree that SARACADEMIA may use my data to contact me about my trial class.",f_send:"I want my trial class",f_fine:"No commitment. We reply as soon as we can.",ok_t:"Received!",ok_p:"Thank you. We will contact you very soon to arrange your trial class.",
 e_req:"Please fill in the required fields.",e_mail:"Please check your email address.",e_cons:"You must accept the use of your data to continue.",e_net:"Could not send. Please try again in a few minutes.",e_cfg:"The form isn't connected yet. Set FORM_ENDPOINT or WHATSAPP.",
 cu_eye:"Languages",cu_h:"Learn the language you need",cu_p:"For work, study, moving abroad or travel. Four languages open to everyone: French, English, Arabic and Spanish.",k1_h:"French",k1_p:"For anyone who wants to communicate with confidence in French, with friendly classes and a clear plan.",k1_t:"For everyone",k2_h:"English",k2_p:"For anyone who needs English in daily life, at work or in their studies.",k2_t:"For everyone",kA_h:"Arabic",kA_p:"For anyone who wants to learn Arabic, with friendly classes and a clear plan.",kA_t:"For everyone",k3_h:"Spanish",k3_p:"Spanish courses for everyone, whatever your language. Learn with a native teacher.",k3_t:"For everyone",
@@ -696,7 +717,7 @@ st_eye:"How it works",st_h:"Four steps to get started",s1_h:"Contact",s1_p:"Fill
 ab_q:"An academy with a face and a name.",ab_eye:"About SARACADEMIA",ab_h:"Communicate with confidence",ab_p:"Our mission is to help you communicate with confidence in a new language, with friendly, clear online classes. No impossible promises: just consistency, support and a method designed for you.",
 fq_eye:"FAQ",fq_h:"Before you start",q1:"What are the classes like?",a1:"They're online, live, with a teacher. You can choose private or group classes.",q2:"What level do I need to start?",a2:"None in particular. We begin by getting to know your level and your goal so we can suggest the best plan.",q3:"Which languages can I learn?",a3:"French, English, Arabic and Spanish, whatever language you speak.",q4:"What happens after I leave my details?",a4:"We contact you to agree on the day and time of your trial class and answer your questions.",fin_h:"Your next language starts here.",fin_p:"Book your trial class and take the first step."},
 
-ar:{nav_home:"الرئيسية",tab_lang:"اللغات",tab_mode:"أنواع الدروس",tab_how:"كيف تعمل",tab_about:"عن SARACADEMIA",sending:"جارٍ الإرسال…",nav_cta:"احجز حصتك",eyebrow:"أكاديمية اللغات · أونلاين",h1:"لغتك القادمة تبدأ من هنا.",lead:"دروس خاصة وجماعية في الفرنسية والإنجليزية والعربية والإسبانية، أينما كنت. ابدأ بحصة تجريبية واكتشف طريقتنا في التعليم.",c1:"دروس أونلاين من أي مكان",c2:"خاصة أو جماعية، حسب ما يناسبك",c3:"خطة تناسب مستواك وهدفك",cta1:"احجز حصتك التجريبية",cta2:"اكتشف اللغات",
+ar:{nav_home:"الرئيسية",tab_lang:"اللغات",tab_mode:"أنواع الدروس",tab_how:"كيف تعمل",tab_about:"عن SARACADEMIA",tab_how_s:"الخطوات",tab_about_s:"عنّا",sending:"جارٍ الإرسال…",nav_cta:"احجز حصتك",eyebrow:"أكاديمية اللغات · أونلاين",h1:"لغتك القادمة تبدأ من هنا.",lead:"دروس خاصة وجماعية في الفرنسية والإنجليزية والعربية والإسبانية، أينما كنت. ابدأ بحصة تجريبية واكتشف طريقتنا في التعليم.",c1:"دروس أونلاين من أي مكان",c2:"خاصة أو جماعية، حسب ما يناسبك",c3:"خطة تناسب مستواك وهدفك",cta1:"احجز حصتك التجريبية",cta2:"اكتشف اللغات",
 f_title:"احجز حصتك التجريبية",f_sub:"اترك بياناتك وسنتواصل معك لتحديد اليوم والموعد.",f_name:"الاسم",f_name_ph:"اسمك الكامل",f_email:"البريد الإلكتروني",f_phone:"الهاتف (اختياري)",f_lang:"اللغة المطلوبة",o_pick:"اختر خيارًا",o_fr:"الفرنسية",o_en:"الإنجليزية",o_ar:"العربية",o_es:"الإسبانية",o_dk:"لا أعرف بعد",f_mode:"نوع الدروس",m_dk:"أريد من يرشدني",m_p:"حصة خاصة",m_g:"حصة جماعية",f_consent:"أوافق على استخدام SARACADEMIA لبياناتي للتواصل معي بخصوص حصتي التجريبية.",f_send:"أريد حصتي التجريبية",f_fine:"دون أي التزام. نرد في أقرب وقت.",ok_t:"تم الاستلام!",ok_p:"شكرًا لك. سنتواصل معك قريبًا جدًا لتحديد موعد حصتك التجريبية.",
 e_req:"يرجى ملء الحقول المطلوبة.",e_mail:"يرجى التحقق من بريدك الإلكتروني.",e_cons:"يجب الموافقة على استخدام بياناتك للمتابعة.",e_net:"تعذر الإرسال. حاول مرة أخرى بعد قليل.",e_cfg:"النموذج غير مرتبط بعد. اضبط FORM_ENDPOINT أو WHATSAPP.",
 cu_eye:"اللغات",cu_h:"تعلّم اللغة التي تحتاجها",cu_p:"للعمل أو الدراسة أو الانتقال أو السفر. أربع لغات مفتوحة للجميع: الفرنسية والإنجليزية والعربية والإسبانية.",k1_h:"الفرنسية",k1_p:"لكل من يريد التواصل بثقة بالفرنسية، بدروس قريبة وخطة واضحة.",k1_t:"للجميع",k2_h:"الإنجليزية",k2_p:"لكل من يحتاج الإنجليزية في حياتهم اليومية أو عملهم أو دراستهم.",k2_t:"للجميع",kA_h:"العربية",kA_p:"لكل من يريد تعلم العربية، بدروس قريبة وخطة واضحة.",kA_t:"للجميع",k3_h:"الإسبانية",k3_p:"دورات إسبانية للجميع، أيًّا كانت لغتك. تعلّم مع معلمة ناطقة بها.",k3_t:"للجميع",
