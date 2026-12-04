@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARACADEMIA · Language Academy — Reserva tu clase de prueba</title>
+<meta name="description" content="Clases privadas y en grupo de francés, inglés y español, online. Reserva tu clase de prueba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#101015; --superficie:#1b1b20; --texto:#fcfcfe; --suave:#c9c3bd;
+  --arena:#e6ccb2; --sobre-arena:#101015; --acento:#e6ccb2; --caramelo:#956b4b;
+  --linea:rgba(230,204,178,.22);
+  --s1:8px; --s2:16px; --s3:24px; --s4:48px; --s5:96px;
+  --r-sm:4px; --r-md:12px;
+  --display:"Montserrat",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif;
+}
+[dir=rtl]{--display:"Cairo","Noto Sans Arabic",sans-serif; --sans:"Cairo","Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--tinta);color:var(--texto);font:400 17px/28px var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.eyebrow{font:600 14px/20px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--acento)}
+[dir=rtl] .eyebrow{letter-spacing:0}
+h1,h2,h3{font-family:var(--display);font-weight:700}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.12;font-weight:800;margin:var(--s2) 0 var(--s3)}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.2;margin:var(--s1) 0 var(--s2)}
+h3{font-size:20px;line-height:28px}
+.lead{color:var(--suave);max-width:60ch}
+section{padding-block:var(--s5)}
+.sec-head{max-width:640px;margin-bottom:var(--s4)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);border:0;cursor:pointer;
+  background:var(--arena);color:var(--sobre-arena);font:600 15px/20px var(--display);letter-spacing:.04em;
+  padding:16px 28px;border-radius:var(--r-sm);text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:#f0dcc6;transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.lang button:focus-visible{outline:2px solid var(--arena);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--texto);border:1px solid var(--linea)}
+.btn.ghost:hover{background:var(--superficie)}
+.btn.sm{padding:10px 18px;font-size:13px}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(16,16,21,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:76px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo svg{width:34px;height:34px;color:var(--arena)}
+.logo .t{display:flex;flex-direction:column;align-items:center}
+.logo b{font:600 19px/22px "Montserrat",sans-serif;letter-spacing:.3em;margin-inline-end:-.3em}
+.logo small{display:flex;align-items:center;gap:8px;font:500 8.5px/12px "Montserrat",sans-serif;letter-spacing:.34em;color:var(--arena);margin-top:3px}
+.logo small::before,.logo small::after{content:"";width:22px;height:1px;background:var(--arena);opacity:.7}
+.nav-r{display:flex;align-items:center;gap:var(--s3)}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:0;color:var(--suave);font:600 12px/1 var(--display);letter-spacing:.08em;padding:8px;cursor:pointer;border-radius:var(--r-sm)}
+.lang button[aria-pressed=true]{color:var(--sobre-arena);background:var(--arena)}
+
+/* portada */
+.hero{padding-block:var(--s4) var(--s5);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-end:-180px;top:-140px;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(149,107,75,.28),transparent);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s4);align-items:center;position:relative}
+.hero .lead{font-size:19px;margin-bottom:var(--s3)}
+.checks{list-style:none;padding:0;display:grid;gap:12px;margin:var(--s3) 0 var(--s4)}
+.checks li{display:flex;gap:12px;align-items:center;color:var(--suave)}
+.checks svg{width:20px;height:20px;color:var(--arena);flex:none}
+.cta-row{display:flex;gap:var(--s2);flex-wrap:wrap}
+
+/* formulario */
+.card{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-md);padding:var(--s4) 36px}
+.card h2{font-size:26px;margin:0 0 6px}
+.card .sub{color:var(--suave);font-size:15px;line-height:24px;margin-bottom:var(--s3)}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font:600 13px/18px var(--display);letter-spacing:.04em}
+[dir=rtl] label{letter-spacing:0}
+input,select{width:100%;background:var(--tinta);color:var(--texto);border:1px solid rgba(252,252,254,.22);border-radius:var(--r-sm);
+  padding:14px 14px;font:400 16px/24px var(--sans);transition:border-color .15s}
+input::placeholder{color:#8d8782}
+input:hover,select:hover{border-color:rgba(230,204,178,.55)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23e6ccb2' stroke-width='1.6'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+[dir=rtl] select{background-position:left 14px center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.consent{display:flex;gap:12px;align-items:flex-start;font:400 13px/20px var(--sans);color:var(--suave);letter-spacing:0}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--arena);flex:none}
+.hp{position:absolute;left:-9999px;opacity:0}
+.form-msg{font-size:15px;min-height:0}
+.form-msg.err{color:#ffb4a8}
+.ok{text-align:center;padding:var(--s3) 0}
+.ok svg{width:54px;height:54px;color:var(--arena);margin:0 auto var(--s2)}
+.ok h3{margin-bottom:8px}
+.ok p{color:var(--suave)}
+.card .fine{font-size:13px;line-height:20px;color:var(--suave);text-align:center}
+
+/* banda arena */
+.band{background:var(--arena);color:var(--sobre-arena);padding-block:22px;border-block:0;overflow:hidden}
+.band-in{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 44px;font:700 22px/30px var(--display);letter-spacing:.02em}
+.band-in span{display:flex;align-items:center;gap:14px}
+.band-in span+span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--caramelo)}
+.band-in [lang=ar]{font-family:"Cairo",sans-serif}
+
+/* cursos */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.course{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-md);padding:var(--s4) 32px;display:flex;flex-direction:column;gap:var(--s2);transition:border-color .2s,transform .2s}
+.course:hover{border-color:rgba(230,204,178,.55);transform:translateY(-3px)}
+.course .ic{width:44px;height:44px;color:var(--arena)}
+.course p{color:var(--suave);font-size:16px}
+.course .tag{font:600 12px/16px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--arena);margin-top:auto;padding-top:var(--s2);border-top:1px solid var(--linea)}
+[dir=rtl] .course .tag{letter-spacing:0}
+
+/* modalidades */
+.alt{background:var(--superficie);border-block:1px solid var(--linea)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.mode{border:1px solid var(--linea);border-radius:var(--r-md);padding:var(--s4) 32px;background:var(--tinta)}
+.mode ul{list-style:none;padding:0;margin-top:var(--s2);display:grid;gap:10px;color:var(--suave);font-size:16px}
+.mode li{display:flex;gap:12px}
+.mode li svg{width:18px;height:18px;color:var(--arena);flex:none;margin-top:5px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);counter-reset:s}
+.step{border-top:1px solid var(--arena);padding-top:var(--s3)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:700 40px/1 var(--display);color:var(--caramelo);margin-bottom:var(--s2)}
+.step p{color:var(--suave);font-size:16px;margin-top:6px}
+
+/* sara */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s4);align-items:center}
+.quote{border-inline-start:2px solid var(--arena);padding-inline-start:var(--s3);font:600 clamp(24px,3vw,32px)/1.35 var(--display)}
+.about p{color:var(--suave)}
+
+/* faq */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s3);padding:22px 0;font:600 18px/26px var(--display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--arena);font-size:24px;line-height:26px;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--suave);padding-bottom:22px;max-width:62ch}
+
+/* cierre */
+.final{text-align:center}
+.final .lead{margin:0 auto var(--s3)}
+.final h2{font-size:clamp(30px,4.4vw,48px)}
+
+footer{border-top:1px solid var(--linea);padding-block:var(--s4);color:var(--suave);font-size:14px;line-height:22px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.foot a{color:var(--acento)}
+
+@media (max-width:960px){
+  section{padding-block:72px}
+  .hero-grid,.about{grid-template-columns:1fr}
+  .cols,.modes{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .nav .btn{display:none}
+}
+@media (max-width:560px){
+  .two{grid-template-columns:1fr}
+  .card{padding:32px 22px}
+  .steps{grid-template-columns:1fr}
+  .logo small{display:none}
+  .band-in{font-size:18px;gap:8px 28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="SARACADEMIA Language Academy">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12v21"/><path d="M20 12C16 9 9 8.5 4 10v21c5-1.5 12-1 16 2 4-3 11-3.500 16-2V10c-5-1.500-12-1-16 2Z"/><path d="M9 15c3-.6 7-.2 8.500 1.200M9 20c3-.6 7-.2 8.500 1.200M31 15c-3-.6-7-.2-8.500 1.200M31 20c-3-.6-7-.2-8.500 1.200"/>
+      </svg>
+      <span class="t"><b>SARACADEMIA</b><small>LANGUAGE ACADEMY</small></span>
+    </a>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button data-lang="es" aria-pressed="true">ES</button>
+        <button data-lang="fr" aria-pressed="false">FR</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
+        <button data-lang="ar" aria-pressed="false" lang="ar">AR</button>
+      </div>
+      <a class="btn sm" href="#reserva" data-i18n="nav_cta">Reserva tu clase</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- PORTADA -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Language Academy · Online</p>
+      <h1 data-i18n="h1">Tu próximo idioma empieza aquí.</h1>
+      <p class="lead" data-i18n="lead">Clases privadas y en grupo de francés, inglés y español, estés donde estés. Empieza con una clase de prueba y descubre cómo trabajamos.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.500"/><path d="m6.500 10.200 2.400 2.400 4.600-5"/></svg><span data-i18n="c1">Clases online, desde donde quieras</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.500"/><path d="m6.500 10.200 2.400 2.400 4.600-5"/></svg><span data-i18n="c2">Privadas o en grupo, según te convenga</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.500"/><path d="m6.500 10.200 2.400 2.400 4.600-5"/></svg><span data-i18n="c3">Un plan adaptado a tu nivel y a tu objetivo</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="#reserva" data-i18n="cta1">Reserva tu clase de prueba</a>
+        <a class="btn ghost" href="#cursos" data-i18n="cta2">Ver idiomas</a>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="card" id="reserva">
+      <div id="formBox">
+        <h2 data-i18n="f_title">Reserva tu clase de prueba</h2>
+        <p class="sub" data-i18n="f_sub">Déjanos tus datos y te contactamos para acordar el día y la hora.</p>
+        <form id="leadForm" novalidate>
+          <label><span data-i18n="f_name">Nombre</span>
+            <input name="nombre" type="text" autocomplete="name" required data-i18n-ph="f_name_ph" placeholder="Tu nombre y apellido"></label>
+          <div class="two">
+            <label><span data-i18n="f_email">Correo electrónico</span>
+              <input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+            <label><span data-i18n="f_phone">Teléfono / WhatsApp</span>
+              <input name="telefono" type="tel" autocomplete="tel" required placeholder="+34 600 000 000"></label>
+          </div>
+          <div class="two">
+            <label><span data-i18n="f_lang">Idioma que quieres aprender</span>
+              <select name="idioma" required>
+                <option value="" data-i18n="o_pick">Elige una opción</option>
+                <option value="Francés" data-i18n="o_fr">Francés</option>
+                <option value="Inglés" data-i18n="o_en">Inglés</option>
+                <option value="Español" data-i18n="o_es">Español</option>
+                <option value="No lo sé" data-i18n="o_dk">Aún no lo sé</option>
+              </select></label>
+            <label><span data-i18n="f_mode">Modalidad</span>
+              <select name="modalidad">
+                <option value="No lo sé" data-i18n="m_dk">Quiero que me orienten</option>
+                <option value="Privada" data-i18n="m_p">Clase privada</option>
+                <option value="Grupo" data-i18n="m_g">Clase en grupo</option>
+              </select></label>
+          </div>
+          <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input type="checkbox" name="consent" required>
+            <span data-i18n="f_consent">Acepto que SARACADEMIA use mis datos para contactarme sobre mi clase de prueba.</span></label>
+          <p class="form-msg err" id="formMsg" role="alert" aria-live="polite"></p>
+          <button class="btn" type="submit" id="sendBtn" data-i18n="f_send">Quiero mi clase de prueba</button>
+          <p class="fine" data-i18n="f_fine">Sin compromiso. Respondemos lo antes posible.</p>
+        </form>
+      </div>
+      <div class="ok" id="okBox" hidden>
+        <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="27" r="24"/><path d="m17 28 7 7 13-14"/></svg>
+        <h3 data-i18n="ok_t">¡Recibido!</h3>
+        <p data-i18n="ok_p">Gracias. Te escribiremos muy pronto para acordar tu clase de prueba.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDA ARENA -->
+<div class="band" aria-hidden="true">
+  <div class="band-in"><span lang="es">Hola</span><span lang="fr">Bonjour</span><span lang="en">Hello</span><span lang="ar">مرحبًا</span></div>
+</div>
+
+<!-- IDIOMAS -->
+<section id="cursos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="cu_eye">Idiomas</p>
+      <h2 data-i18n="cu_h">Aprende en el idioma que necesitas</h2>
+      <p class="lead" data-i18n="cu_p">Para trabajar, estudiar, mudarte o viajar. Enseñamos en ambos sentidos entre español, francés, inglés y árabe.</p>
+    </div>
+    <div class="cols">
+      <article class="course">
+        <svg class="ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="17"/><path d="M5 22h34M22 5c-5 5-5 29 0 34M22 5c5 5 5 29 0 34"/></svg>
+        <h3 data-i18n="k1_h">Francés</h3>
+        <p data-i18n="k1_p">Para hispanohablantes que quieren comunicarse con confianza en francés, con clases cercanas y un plan claro.</p>
+        <span class="tag" data-i18n="k1_t">Para hispanohablantes</span>
+      </article>
+      <article class="course">
+        <svg class="ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="17"/><path d="M5 22h34M22 5c-5 5-5 29 0 34M22 5c5 5 5 29 0 34"/></svg>
+        <h3 data-i18n="k2_h">Inglés</h3>
+        <p data-i18n="k2_p">Para hispanohablantes que necesitan el inglés en su día a día, en el trabajo o en sus estudios.</p>
+        <span class="tag" data-i18n="k2_t">Para hispanohablantes</span>
+      </article>
+      <article class="course">
+        <svg class="ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12v22"/><path d="M22 12c-4-3-11-3.500-17-2v22c6-1.500 13-1 17 2 4-3 11-3.500 17-2V10c-6-1.500-13-1-17 2Z"/></svg>
+        <h3 data-i18n="k3_h">Español</h3>
+        <p data-i18n="k3_p">Cursos de español para francófonos, anglófonos y arabófonos. Aprende con una profesora nativa.</p>
+        <span class="tag" data-i18n="k3_t">Francófonos · Anglófonos · Arabófonos</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MODALIDADES -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="mo_eye">Modalidades</p>
+      <h2 data-i18n="mo_h">Privadas o en grupo</h2>
+    </div>
+    <div class="modes">
+      <div class="mode">
+        <h3 data-i18n="mp_h">Clases privadas</h3>
+        <ul>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9.500 4 4 8-9"/></svg><span data-i18n="mp1">Atención individual y ritmo propio</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9.500 4 4 8-9"/></svg><span data-i18n="mp2">Contenido centrado en tu objetivo</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9.500 4 4 8-9"/></svg><span data-i18n="mp3">Horarios que se adaptan a ti</span></li>
+        </ul>
+      </div>
+      <div class="mode">
+        <h3 data-i18n="mg_h">Clases en grupo</h3>
+        <ul>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9.500 4 4 8-9"/></svg><span data-i18n="mg1">Practica la conversación con otros alumnos</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9.500 4 4 8-9"/></svg><span data-i18n="mg2">Aprende con constancia y motivación</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9.500 4 4 8-9"/></svg><span data-i18n="mg3">Un ambiente cercano y multicultural</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="st_eye">Cómo funciona</p>
+      <h2 data-i18n="st_h">Cuatro pasos para empezar</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3 data-i18n="s1_h">Contacto</h3><p data-i18n="s1_p">Rellena el formulario con tus datos.</p></div>
+      <div class="step"><h3 data-i18n="s2_h">Clase de prueba</h3><p data-i18n="s2_p">Acordamos día y hora para tu primera clase.</p></div>
+      <div class="step"><h3 data-i18n="s3_h">Tu plan</h3><p data-i18n="s3_p">Definimos tu nivel, tu objetivo y la modalidad.</p></div>
+      <div class="step"><h3 data-i18n="s4_h">Clases</h3><p data-i18n="s4_p">Empiezas a aprender con constancia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section class="alt">
+  <div class="wrap about">
+    <p class="quote" data-i18n="ab_q">Una academia con cara y nombre propio.</p>
+    <div>
+      <p class="eyebrow" data-i18n="ab_eye">Sobre SARACADEMIA</p>
+      <h2 data-i18n="ab_h">Comunicarte con confianza</h2>
+      <p data-i18n="ab_p">Nuestra misión es ayudarte a comunicarte con confianza en un nuevo idioma, con clases online cercanas y claras. Aquí no hay promesas imposibles: hay constancia, acompañamiento y un método pensado para ti.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="fq_eye">Preguntas frecuentes</p>
+      <h2 data-i18n="fq_h">Antes de empezar</h2>
+    </div>
+    <div class="faq">
+      <details><summary data-i18n="q1">¿Cómo son las clases?</summary><p data-i18n="a1">Son online, en directo y con una profesora. Puedes elegir clases privadas o en grupo.</p></details>
+      <details><summary data-i18n="q2">¿Qué nivel necesito para empezar?</summary><p data-i18n="a2">Ninguno en particular. Empezamos por conocer tu nivel y tu objetivo para proponerte el mejor plan.</p></details>
+      <details><summary data-i18n="q3">¿Qué idiomas puedo aprender?</summary><p data-i18n="a3">Francés e inglés si hablas español, y español si hablas francés, inglés o árabe.</p></details>
+      <details><summary data-i18n="q4">¿Qué pasa después de dejar mis datos?</summary><p data-i18n="a4">Te contactamos para acordar el día y la hora de tu clase de prueba y resolver tus dudas.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="final" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-i18n="fin_h">Tu próximo idioma empieza aquí.</h2>
+    <p class="lead" data-i18n="fin_p">Reserva tu clase de prueba y da el primer paso.</p>
+    <a class="btn" href="#reserva" data-i18n="cta1">Reserva tu clase de prueba</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr"></span> SARACADEMIA · Language Academy</span>
+    <span><a href="https://www.instagram.com/saracademia_/" target="_blank" rel="noopener">Instagram @saracademia_</a></span>
+  </div>
+</footer>
+
+<script>
+/* ============ CONFIGURACIÓN ============ */
+const CONFIG = {
+  // Los contactos llegan por correo vía FormSubmit (formsubmit.co). La primera vez hay que activarlo desde el correo de confirmación.
+  FORM_ENDPOINT: "https://formsubmit.co/ajax/saracademia.info@gmail.com",
+  // 2) Opcional: WhatsApp con prefijo y sin "+" ni espacios, p. ej. "34600000000". Se usa si no hay FORM_ENDPOINT.
+  WHATSAPP: ""
+};
+
+/* ============ TRADUCCIONES ============ */
+const T = {
+es:{nav_cta:"Reserva tu clase",eyebrow:"Language Academy · Online",h1:"Tu próximo idioma empieza aquí.",lead:"Clases privadas y en grupo de francés, inglés y español, estés donde estés. Empieza con una clase de prueba y descubre cómo trabajamos.",c1:"Clases online, desde donde quieras",c2:"Privadas o en grupo, según te convenga",c3:"Un plan adaptado a tu nivel y a tu objetivo",cta1:"Reserva tu clase de prueba",cta2:"Ver idiomas",
+f_title:"Reserva tu clase de prueba",f_sub:"Déjanos tus datos y te contactamos para acordar el día y la hora.",f_name:"Nombre",f_name_ph:"Tu nombre y apellido",f_email:"Correo electrónico",f_phone:"Teléfono / WhatsApp",f_lang:"Idioma que quieres aprender",o_pick:"Elige una opción",o_fr:"Francés",o_en:"Inglés",o_es:"Español",o_dk:"Aún no lo sé",f_mode:"Modalidad",m_dk:"Quiero que me orienten",m_p:"Clase privada",m_g:"Clase en grupo",f_consent:"Acepto que SARACADEMIA use mis datos para contactarme sobre mi clase de prueba.",f_send:"Quiero mi clase de prueba",f_fine:"Sin compromiso. Respondemos lo antes posible.",ok_t:"¡Recibido!",ok_p:"Gracias. Te escribiremos muy pronto para acordar tu clase de prueba.",
+e_req:"Completa los campos obligatorios.",e_mail:"Revisa tu correo electrónico.",e_cons:"Debes aceptar el uso de tus datos para continuar.",e_net:"No se pudo enviar. Inténtalo de nuevo en unos minutos.",e_cfg:"El formulario aún no está conectado. Configura FORM_ENDPOINT o WHATSAPP.",
+cu_eye:"Idiomas",cu_h:"Aprende en el idioma que necesitas",cu_p:"Para trabajar, estudiar, mudarte o viajar. Enseñamos en ambos sentidos entre español, francés, inglés y árabe.",k1_h:"Francés",k1_p:"Para hispanohablantes que quieren comunicarse con confianza en francés, con clases cercanas y un plan claro.",k1_t:"Para hispanohablantes",k2_h:"Inglés",k2_p:"Para hispanohablantes que necesitan el inglés en su día a día, en el trabajo o en sus estudios.",k2_t:"Para hispanohablantes",k3_h:"Español",k3_p:"Cursos de español para francófonos, anglófonos y arabófonos. Aprende con una profesora nativa.",k3_t:"Francófonos · Anglófonos · Arabófonos",
+mo_eye:"Modalidades",mo_h:"Privadas o en grupo",mp_h:"Clases privadas",mp1:"Atención individual y ritmo propio",mp2:"Contenido centrado en tu objetivo",mp3:"Horarios que se adaptan a ti",mg_h:"Clases en grupo",mg1:"Practica la conversación con otros alumnos",mg2:"Aprende con constancia y motivación",mg3:"Un ambiente cercano y multicultural",
+st_eye:"Cómo funciona",st_h:"Cuatro pasos para empezar",s1_h:"Contacto",s1_p:"Rellena el formulario con tus datos.",s2_h:"Clase de prueba",s2_p:"Acordamos día y hora para tu primera clase.",s3_h:"Tu plan",s3_p:"Definimos tu nivel, tu objetivo y la modalidad.",s4_h:"Clases",s4_p:"Empiezas a aprender con constancia.",
+ab_q:"Una academia con cara y nombre propio.",ab_eye:"Sobre SARACADEMIA",ab_h:"Comunicarte con confianza",ab_p:"Nuestra misión es ayudarte a comunicarte con confianza en un nuevo idioma, con clases online cercanas y claras. Aquí no hay promesas imposibles: hay constancia, acompañamiento y un método pensado para ti.",
+fq_eye:"Preguntas frecuentes",fq_h:"Antes de empezar",q1:"¿Cómo son las clases?",a1:"Son online, en directo y con una profesora. Puedes elegir clases privadas o en grupo.",q2:"¿Qué nivel necesito para empezar?",a2:"Ninguno en particular. Empezamos por conocer tu nivel y tu objetivo para proponerte el mejor plan.",q3:"¿Qué idiomas puedo aprender?",a3:"Francés e inglés si hablas español, y español si hablas francés, inglés o árabe.",q4:"¿Qué pasa después de dejar mis datos?",a4:"Te contactamos para acordar el día y la hora de tu clase de prueba y resolver tus dudas.",fin_h:"Tu próximo idioma empieza aquí.",fin_p:"Reserva tu clase de prueba y da el primer paso."},
+
+fr:{nav_cta:"Réserver un cours",eyebrow:"Language Academy · En ligne",h1:"Votre prochaine langue commence ici.",lead:"Cours particuliers et en groupe de français, d'anglais et d'espagnol, où que vous soyez. Commencez par un cours d'essai et découvrez notre façon de travailler.",c1:"Cours en ligne, d'où vous voulez",c2:"Particuliers ou en groupe, selon vos besoins",c3:"Un plan adapté à votre niveau et à votre objectif",cta1:"Réserver mon cours d'essai",cta2:"Voir les langues",
+f_title:"Réservez votre cours d'essai",f_sub:"Laissez-nous vos coordonnées et nous vous contacterons pour fixer le jour et l'heure.",f_name:"Nom",f_name_ph:"Votre prénom et nom",f_email:"E-mail",f_phone:"Téléphone / WhatsApp",f_lang:"Langue que vous voulez apprendre",o_pick:"Choisissez une option",o_fr:"Français",o_en:"Anglais",o_es:"Espagnol",o_dk:"Je ne sais pas encore",f_mode:"Format",m_dk:"Je souhaite être conseillé(e)",m_p:"Cours particulier",m_g:"Cours en groupe",f_consent:"J'accepte que SARACADEMIA utilise mes données pour me contacter au sujet de mon cours d'essai.",f_send:"Je veux mon cours d'essai",f_fine:"Sans engagement. Nous répondons dès que possible.",ok_t:"Bien reçu !",ok_p:"Merci. Nous vous écrirons très vite pour fixer votre cours d'essai.",
+e_req:"Remplissez les champs obligatoires.",e_mail:"Vérifiez votre adresse e-mail.",e_cons:"Vous devez accepter l'utilisation de vos données pour continuer.",e_net:"Envoi impossible. Réessayez dans quelques minutes.",e_cfg:"Le formulaire n'est pas encore connecté. Configurez FORM_ENDPOINT ou WHATSAPP.",
+cu_eye:"Langues",cu_h:"Apprenez dans la langue dont vous avez besoin",cu_p:"Pour travailler, étudier, déménager ou voyager. Nous enseignons dans les deux sens entre espagnol, français, anglais et arabe.",k1_h:"Français",k1_p:"Pour les hispanophones qui veulent communiquer avec confiance en français, avec des cours chaleureux et un plan clair.",k1_t:"Pour hispanophones",k2_h:"Anglais",k2_p:"Pour les hispanophones qui ont besoin de l'anglais au quotidien, au travail ou dans leurs études.",k2_t:"Pour hispanophones",k3_h:"Espagnol",k3_p:"Cours d'espagnol pour francophones, anglophones et arabophones. Apprenez avec une enseignante native.",k3_t:"Francophones · Anglophones · Arabophones",
+mo_eye:"Formats",mo_h:"Particuliers ou en groupe",mp_h:"Cours particuliers",mp1:"Attention individuelle et rythme personnel",mp2:"Contenu centré sur votre objectif",mp3:"Des horaires qui s'adaptent à vous",mg_h:"Cours en groupe",mg1:"Pratiquez la conversation avec d'autres élèves",mg2:"Apprenez avec régularité et motivation",mg3:"Une ambiance chaleureuse et multiculturelle",
+st_eye:"Comment ça marche",st_h:"Quatre étapes pour commencer",s1_h:"Contact",s1_p:"Remplissez le formulaire.",s2_h:"Cours d'essai",s2_p:"Nous fixons le jour et l'heure de votre premier cours.",s3_h:"Votre plan",s3_p:"Nous définissons votre niveau, votre objectif et le format.",s4_h:"Cours",s4_p:"Vous apprenez avec régularité.",
+ab_q:"Une académie avec un visage et un nom.",ab_eye:"À propos de SARACADEMIA",ab_h:"Communiquer avec confiance",ab_p:"Notre mission : vous aider à communiquer avec confiance dans une nouvelle langue, avec des cours en ligne chaleureux et clairs. Pas de promesses impossibles : de la régularité, de l'accompagnement et une méthode pensée pour vous.",
+fq_eye:"Questions fréquentes",fq_h:"Avant de commencer",q1:"Comment se passent les cours ?",a1:"Ils sont en ligne, en direct, avec une enseignante. Vous choisissez des cours particuliers ou en groupe.",q2:"Quel niveau faut-il pour commencer ?",a2:"Aucun en particulier. Nous commençons par évaluer votre niveau et votre objectif pour vous proposer le meilleur plan.",q3:"Quelles langues puis-je apprendre ?",a3:"Le français et l'anglais si vous parlez espagnol, et l'espagnol si vous parlez français, anglais ou arabe.",q4:"Que se passe-t-il après l'envoi de mes données ?",a4:"Nous vous contactons pour fixer le jour et l'heure de votre cours d'essai et répondre à vos questions.",fin_h:"Votre prochaine langue commence ici.",fin_p:"Réservez votre cours d'essai et faites le premier pas."},
+
+en:{nav_cta:"Book a class",eyebrow:"Language Academy · Online",h1:"Your next language starts here.",lead:"Private and group classes in French, English and Spanish, wherever you are. Start with a trial class and see how we work.",c1:"Online classes, from anywhere",c2:"Private or group, whatever suits you",c3:"A plan tailored to your level and your goal",cta1:"Book your trial class",cta2:"See languages",
+f_title:"Book your trial class",f_sub:"Leave your details and we'll get in touch to agree on a day and time.",f_name:"Name",f_name_ph:"Your full name",f_email:"Email",f_phone:"Phone / WhatsApp",f_lang:"Language you want to learn",o_pick:"Choose an option",o_fr:"French",o_en:"English",o_es:"Spanish",o_dk:"I'm not sure yet",f_mode:"Format",m_dk:"I'd like some guidance",m_p:"Private class",m_g:"Group class",f_consent:"I agree that SARACADEMIA may use my data to contact me about my trial class.",f_send:"I want my trial class",f_fine:"No commitment. We reply as soon as we can.",ok_t:"Received!",ok_p:"Thank you. We'll be in touch very soon to arrange your trial class.",
+e_req:"Please fill in the required fields.",e_mail:"Please check your email address.",e_cons:"You must accept the use of your data to continue.",e_net:"Could not send. Please try again in a few minutes.",e_cfg:"The form isn't connected yet. Set FORM_ENDPOINT or WHATSAPP.",
+cu_eye:"Languages",cu_h:"Learn the language you need",cu_p:"For work, study, moving abroad or travel. We teach both ways between Spanish, French, English and Arabic.",k1_h:"French",k1_p:"For Spanish speakers who want to communicate with confidence in French, with friendly classes and a clear plan.",k1_t:"For Spanish speakers",k2_h:"English",k2_p:"For Spanish speakers who need English in daily life, at work or in their studies.",k2_t:"For Spanish speakers",k3_h:"Spanish",k3_p:"Spanish courses for French, English and Arabic speakers. Learn with a native teacher.",k3_t:"French · English · Arabic speakers",
+mo_eye:"Formats",mo_h:"Private or group",mp_h:"Private classes",mp1:"One-to-one attention at your own pace",mp2:"Content focused on your goal",mp3:"Schedules that fit your life",mg_h:"Group classes",mg1:"Practise conversation with other students",mg2:"Learn with consistency and motivation",mg3:"A friendly, multicultural atmosphere",
+st_eye:"How it works",st_h:"Four steps to get started",s1_h:"Contact",s1_p:"Fill in the form with your details.",s2_h:"Trial class",s2_p:"We agree on a day and time for your first class.",s3_h:"Your plan",s3_p:"We define your level, your goal and the format.",s4_h:"Classes",s4_p:"You start learning, consistently.",
+ab_q:"An academy with a face and a name.",ab_eye:"About SARACADEMIA",ab_h:"Communicate with confidence",ab_p:"Our mission is to help you communicate with confidence in a new language, with friendly, clear online classes. No impossible promises: just consistency, support and a method designed for you.",
+fq_eye:"FAQ",fq_h:"Before you start",q1:"What are the classes like?",a1:"They're online, live, with a teacher. You can choose private or group classes.",q2:"What level do I need to start?",a2:"None in particular. We begin by getting to know your level and your goal so we can suggest the best plan.",q3:"Which languages can I learn?",a3:"French and English if you speak Spanish, and Spanish if you speak French, English or Arabic.",q4:"What happens after I leave my details?",a4:"We contact you to agree on the day and time of your trial class and answer your questions.",fin_h:"Your next language starts here.",fin_p:"Book your trial class and take the first step."},
+
+ar:{nav_cta:"احجز حصتك",eyebrow:"أكاديمية اللغات · أونلاين",h1:"لغتك القادمة تبدأ من هنا.",lead:"دروس خاصة وجماعية في الفرنسية والإنجليزية والإسبانية، أينما كنت. ابدأ بحصة تجريبية واكتشف طريقتنا في التعليم.",c1:"دروس أونلاين من أي مكان",c2:"خاصة أو جماعية، حسب ما يناسبك",c3:"خطة تناسب مستواك وهدفك",cta1:"احجز حصتك التجريبية",cta2:"اكتشف اللغات",
+f_title:"احجز حصتك التجريبية",f_sub:"اترك بياناتك وسنتواصل معك لتحديد اليوم والموعد.",f_name:"الاسم",f_name_ph:"اسمك الكامل",f_email:"البريد الإلكتروني",f_phone:"الهاتف / واتساب",f_lang:"اللغة التي تريد تعلمها",o_pick:"اختر خيارًا",o_fr:"الفرنسية",o_en:"الإنجليزية",o_es:"الإسبانية",o_dk:"لا أعرف بعد",f_mode:"نوع الدروس",m_dk:"أريد من يرشدني",m_p:"حصة خاصة",m_g:"حصة جماعية",f_consent:"أوافق على استخدام SARACADEMIA لبياناتي للتواصل معي بخصوص حصتي التجريبية.",f_send:"أريد حصتي التجريبية",f_fine:"دون أي التزام. نرد في أقرب وقت.",ok_t:"تم الاستلام!",ok_p:"شكرًا لك. سنتواصل معك قريبًا لتحديد موعد حصتك التجريبية.",
+e_req:"يرجى ملء الحقول المطلوبة.",e_mail:"يرجى التحقق من بريدك الإلكتروني.",e_cons:"يجب الموافقة على استخدام بياناتك للمتابعة.",e_net:"تعذر الإرسال. حاول مرة أخرى بعد قليل.",e_cfg:"النموذج غير مرتبط بعد. اضبط FORM_ENDPOINT أو WHATSAPP.",
+cu_eye:"اللغات",cu_h:"تعلّم اللغة التي تحتاجها",cu_p:"للعمل أو الدراسة أو الانتقال أو السفر. ندرّس في الاتجاهين بين الإسبانية والفرنسية والإنجليزية والعربية.",k1_h:"الفرنسية",k1_p:"للناطقين بالإسبانية الذين يريدون التواصل بثقة بالفرنسية، بدروس قريبة وخطة واضحة.",k1_t:"للناطقين بالإسبانية",k2_h:"الإنجليزية",k2_p:"للناطقين بالإسبانية الذين يحتاجون الإنجليزية في حياتهم اليومية أو عملهم أو دراستهم.",k2_t:"للناطقين بالإسبانية",k3_h:"الإسبانية",k3_p:"دورات إسبانية للناطقين بالفرنسية والإنجليزية والعربية. تعلّم مع معلمة ناطقة بها.",k3_t:"الفرنسية · الإنجليزية · العربية",
+mo_eye:"أنواع الدروس",mo_h:"خاصة أو جماعية",mp_h:"دروس خاصة",mp1:"اهتمام فردي وإيقاع يناسبك",mp2:"محتوى مركّز على هدفك",mp3:"مواعيد تتكيف مع وقتك",mg_h:"دروس جماعية",mg1:"تدرّب على المحادثة مع طلاب آخرين",mg2:"تعلّم بانتظام وحماس",mg3:"أجواء ودودة ومتعددة الثقافات",
+st_eye:"كيف تعمل",st_h:"أربع خطوات للبدء",s1_h:"التواصل",s1_p:"املأ النموذج ببياناتك.",s2_h:"حصة تجريبية",s2_p:"نتفق على يوم وموعد حصتك الأولى.",s3_h:"خطتك",s3_p:"نحدد مستواك وهدفك ونوع الدروس.",s4_h:"الدروس",s4_p:"تبدأ التعلم بانتظام.",
+ab_q:"أكاديمية لها وجه واسم.",ab_eye:"عن SARACADEMIA",ab_h:"تواصل بثقة",ab_p:"مهمتنا مساعدتك على التواصل بثقة بلغة جديدة، بدروس أونلاين قريبة وواضحة. لا وعود مستحيلة: بل انتظام ومرافقة ومنهج صُمّم لك.",
+fq_eye:"أسئلة شائعة",fq_h:"قبل أن تبدأ",q1:"كيف تكون الدروس؟",a1:"أونلاين ومباشرة مع معلمة. يمكنك اختيار دروس خاصة أو جماعية.",q2:"ما المستوى المطلوب للبدء؟",a2:"لا مستوى محددًا. نبدأ بالتعرف على مستواك وهدفك لنقترح عليك الخطة الأنسب.",q3:"ما اللغات التي يمكنني تعلمها؟",a3:"الفرنسية والإنجليزية إذا كنت تتحدث الإسبانية، والإسبانية إذا كنت تتحدث الفرنسية أو الإنجليزية أو العربية.",q4:"ماذا يحدث بعد ترك بياناتي؟",a4:"نتواصل معك لتحديد يوم وموعد حصتك التجريبية والإجابة عن أسئلتك.",fin_h:"لغتك القادمة تبدأ من هنا.",fin_p:"احجز حصتك التجريبية وخذ الخطوة الأولى."}
+};
+
+let cur = "es";
+function setLang(l){
+  cur = l; const d = T[l];
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = d[el.dataset.i18nPh]);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("sara-lang", l); } catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+(function init(){
+  let l = "es";
+  try { l = localStorage.getItem("sara-lang") || ""; } catch(e){}
+  if (!T[l]) { const n = (navigator.language || "es").slice(0,2); l = T[n] ? n : "es"; }
+  setLang(l);
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+
+/* ============ FORMULARIO ============ */
+const form = document.getElementById("leadForm"), msg = document.getElementById("formMsg"), btn = document.getElementById("sendBtn");
+function showOk(){ document.getElementById("formBox").hidden = true; document.getElementById("okBox").hidden = false; }
+form.addEventListener("submit", async e => {
+  e.preventDefault(); msg.textContent = "";
+  const d = T[cur], f = new FormData(form);
+  if (f.get("web")) return;                                   // anti-spam (honeypot)
+  const nombre = (f.get("nombre")||"").trim(), email = (f.get("email")||"").trim(), tel = (f.get("telefono")||"").trim();
+  if (!nombre || !email || !tel || !f.get("idioma")) { msg.textContent = d.e_req; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = d.e_mail; return; }
+  if (!f.get("consent")) { msg.textContent = d.e_cons; return; }
+
+  const data = { nombre, email, telefono: tel, idioma: f.get("idioma"), modalidad: f.get("modalidad"), idioma_web: cur, origen: "landing-clase-de-prueba",
+    _subject: "Nueva solicitud de clase de prueba — " + nombre, _template: "table", _captcha: "false" };
+  btn.disabled = true;
+  try {
+    if (CONFIG.FORM_ENDPOINT) {
+      const r = await fetch(CONFIG.FORM_ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error("http " + r.status);
+      showOk();
+    } else if (CONFIG.WHATSAPP) {
+      const text = `Hola, quiero una clase de prueba.\nNombre: ${nombre}\nIdioma: ${data.idioma}\nModalidad: ${data.modalidad}\nEmail: ${email}\nTeléfono: ${tel}`;
+      window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      showOk();
+    } else {
+      msg.textContent = d.e_cfg;
+    }
+  } catch (err) { msg.textContent = d.e_net; }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
